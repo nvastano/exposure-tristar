@@ -28,7 +28,7 @@ export default function DailyPage() {
     try {
       const [playersData, metricsData, triviaData, templatesData, assignmentsData] = await Promise.all([
         sheetsGet("players") as Promise<PlayerRow[]>,
-        sheetsGet("metrics") as Promise<RawMetricRow[]>,
+        (sheetsGet("metrics") as Promise<RawMetricRow[]>).catch(() => [] as RawMetricRow[]),
         sheetsGet("triviaResponses").then((d) => (Array.isArray(d) ? d : [])).catch(() => []) as Promise<TriviaResponseRow[]>,
         (sheetsGet("assignmentTemplates") as Promise<AssignmentTemplate[]>).catch(() => [] as AssignmentTemplate[]),
         (sheetsGet("assignments") as Promise<Assignment[]>).catch(() => [] as Assignment[]),
