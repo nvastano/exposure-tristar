@@ -376,7 +376,13 @@ function findRowById_(sheet, id) {
 function doGet(e) {
   var action = e.parameter.action;
   var result;
-  if (action === "players") {
+  if (action === "installKeepWarmTrigger") {
+    ScriptApp.getProjectTriggers().forEach(function(t) {
+      if (t.getHandlerFunction() === "keepWarm") ScriptApp.deleteTrigger(t);
+    });
+    ScriptApp.newTrigger("keepWarm").timeBased().everyMinutes(5).create();
+    result = { ok: true, message: "keepWarm trigger installed" };
+  } else if (action === "players") {
     var allPlayers = rowsToObjects_(playersSheet_().getDataRange().getValues());
     if (e.parameter.includeInactive !== "1") {
       allPlayers = allPlayers.filter(function(row) {
