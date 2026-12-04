@@ -1747,3 +1747,24 @@ function doPost(e) {
     ContentService.MimeType.JSON
   );
 }
+
+// ---------------------------------------------------------------------------
+// Keep-warm: prevents cold-start delays by pinging the script every 5 minutes.
+// Run installKeepWarmTrigger() once from the Apps Script editor to set it up.
+// ---------------------------------------------------------------------------
+function keepWarm() {
+  // No-op — just wakes the runtime so the next real request starts fast.
+  Logger.log("keepWarm ping " + new Date().toISOString());
+}
+
+function installKeepWarmTrigger() {
+  // Remove any existing keepWarm triggers before adding a fresh one.
+  ScriptApp.getProjectTriggers().forEach(function(t) {
+    if (t.getHandlerFunction() === "keepWarm") ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger("keepWarm")
+    .timeBased()
+    .everyMinutes(5)
+    .create();
+  Logger.log("keepWarm trigger installed");
+}

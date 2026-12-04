@@ -16,13 +16,13 @@ export async function sheetsGet(action: string, params: Record<string, string> =
   url.searchParams.set("action", action);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), 60000);
   try {
     const res = await fetch(url.toString(), { cache: "no-store", signal: controller.signal });
     if (!res.ok) throw new Error(`Sheets GET ${action} failed: ${res.status}`);
     return res.json();
   } catch (err) {
-    if ((err as Error).name === "AbortError") throw new Error(`Sheets GET ${action} timed out after 20s`);
+    if ((err as Error).name === "AbortError") throw new Error(`Sheets GET ${action} timed out after 60s`);
     throw err;
   } finally {
     clearTimeout(timeout);
