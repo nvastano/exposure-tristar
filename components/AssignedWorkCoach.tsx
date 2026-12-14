@@ -9,53 +9,35 @@ type Template = { Id: string; Name: string; Tasks: Task[]; CreatedAt: string };
 type Assignment = { Id: string; TemplateId: string; PlayerName: string; StartDate: string; EndDate: string; Notes: string; CreatedAt: string };
 type PlayerRow = { Id: string; Name: string };
 
-const MID_WEEK_WORKOUT_TASKS: Task[] = [
-  { text: "20–30 minutes · Controlled reps · Rest as needed" },
-  { text: "Bodyweight squats — 2 x 8–10", day: "Wed,Thu" },
-  { text: "Push-ups (incline if needed) — 2 x 6–10", day: "Wed,Thu" },
-  { text: "Band rows — 2 x 10–12", day: "Wed,Thu" },
-  { text: "Glute bridges — 2 x 10", day: "Wed,Thu" },
-  { text: "Dead bugs — 2 x 6 each side", day: "Wed,Thu" },
-];
-
-const ARM_CARE_TASKS = [
-  // MONDAY — Recovery + Mobility (no throwing or hard upper-body)
-  "MON · Easy walk or marching in place | 3 min",
-  "MON · Small and large arm circles, both directions | 2×10",
-  "MON · Gentle shoulder blade squeezes | 2×10",
-  "MON · Thoracic open-book rotations, each side | 1×8",
-  "MON · Cat-cow mobility | 1×10",
-  "MON · Easy child's pose breathing / stretch | 2 min",
-  // TUESDAY — Rotator Cuff + Back (lightest band, perfect control)
-  "TUE · March/jog in place + shoulder circles | 2 min",
-  "TUE · Band external rotation, elbows at sides | 2×10/arm",
-  "TUE · Band internal rotation, elbows at sides | 2×10/arm",
-  "TUE · Band rows, elbows close to body | 2×12",
-  "TUE · Band pull-aparts at chest height | 2×10",
-  "TUE · Front plank | 2×20 sec",
-  // WEDNESDAY — Scapular Stability + Core
-  "WED · Easy movement + arm circles | 2 min",
-  "WED · Wall slides (pain-free range) | 2×10",
-  "WED · Wall push-ups (slow) | 2×10",
-  "WED · Band rows | 2×10",
-  "WED · Bird-dogs, each side | 2×8",
-  "WED · Side plank, each side | 2×15 sec",
-  // THURSDAY — Forearm + Shoulder Control
-  "THU · Easy warm-up + arm circles | 2 min",
-  "THU · Band external rotations | 2×10/arm",
-  "THU · Band internal rotations | 2×10/arm",
-  "THU · Wrist extension against very light band | 1×12/arm",
-  "THU · Forearm palm-up / palm-down rotations (no weight) | 2×10/arm",
-  "THU · Wall slides | 1×10",
-  "THU · Dead bugs, each side | 2×8",
-  // FRIDAY — Light Pre-Game Activation (no burnout or max-effort)
-  "FRI · Easy march / walk + shoulder circles | 3 min",
-  "FRI · Band rows | 1×10",
-  "FRI · Band external rotation | 1×10/arm",
-  "FRI · Band pull-aparts | 1×10",
-  "FRI · Wall slides | 1×8",
-  "FRI · Bird-dogs, each side | 1×8",
-  "FRI · Easy breathing + mobility | 2 min",
+const OFFSEASON_WORKOUT_TASKS: Task[] = [
+  // DAY 1 — Monday: Recovery + Arm Care
+  { text: "Band pull-aparts — 2×15", day: "Mon" },
+  { text: "External rotations — 2×12 each arm", day: "Mon" },
+  { text: "Internal rotations — 2×12 each arm", day: "Mon" },
+  { text: "Band rows — 2×15", day: "Mon" },
+  { text: "Scap push-ups — 2×10", day: "Mon" },
+  { text: "Light stretch or walk — 10 min", day: "Mon" },
+  // DAY 2 — Tuesday: Lower Body + Core
+  { text: "Squats — 3×12", day: "Tue" },
+  { text: "Reverse lunges — 3×8 each leg", day: "Tue" },
+  { text: "Glute bridges — 3×15", day: "Tue" },
+  { text: "Calf raises — 3×20", day: "Tue" },
+  { text: "Plank — 3×30 sec", day: "Tue" },
+  { text: "Dead bugs — 3×8 each side", day: "Tue" },
+  // DAY 3 — Wednesday: Mobility + Recovery
+  { text: "Arm circles", day: "Wed" },
+  { text: "Band shoulder mobility", day: "Wed" },
+  { text: "Hip-flexor stretch", day: "Wed" },
+  { text: "Hamstring stretch", day: "Wed" },
+  { text: "90/90 hip rotations", day: "Wed" },
+  { text: "Thoracic rotations", day: "Wed" },
+  // DAY 4 — Thursday: Full Body + Arm Care
+  { text: "Push-ups — 3×10", day: "Thu" },
+  { text: "Bodyweight squats — 3×15", day: "Thu" },
+  { text: "Band rows — 3×15", day: "Thu" },
+  { text: "External rotations — 2×12 each arm", day: "Thu" },
+  { text: "Lateral bounds — 3×6 each side", day: "Thu" },
+  { text: "Plank shoulder taps — 3×10 each side", day: "Thu" },
 ];
 
 function today() {
@@ -115,13 +97,8 @@ export default function AssignedWorkCoach() {
 
   useEffect(() => { load(); }, []);
 
-  async function seedArmCare() {
-    await sheetsPost("saveAssignmentTemplate", { name: "Arm Care", tasks: ARM_CARE_TASKS.map(t => ({ text: t })) });
-    await load();
-  }
-
-  async function seedMidWeekWorkout() {
-    await sheetsPost("saveAssignmentTemplate", { name: "Mid-Week Workout", tasks: MID_WEEK_WORKOUT_TASKS });
+  async function seedOffseasonWorkout() {
+    await sheetsPost("saveAssignmentTemplate", { name: "12U 4-Day At-Home Workout", tasks: OFFSEASON_WORKOUT_TASKS });
     await load();
   }
 
