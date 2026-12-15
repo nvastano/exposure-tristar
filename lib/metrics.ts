@@ -21,9 +21,12 @@ export const METRIC_DEFS: MetricDef[] = [
   { key: "teeWork", label: "Tee Work", type: "boolean", category: "Hitting" },
   { key: "liveBp", label: "Live BP", type: "boolean", category: "Hitting" },
   { key: "frontToss", label: "Front Toss", type: "boolean", category: "Hitting" },
+  { key: "sideToss", label: "Side Toss", type: "boolean", category: "Hitting" },
+  { key: "pitchingMachine", label: "Pitching Machine", type: "boolean", category: "Hitting" },
   { key: "longToss", label: "Long Toss", type: "boolean", category: "Throwing/Defense" },
   { key: "pitching", label: "Pitching", type: "boolean", category: "Throwing/Defense" },
   { key: "fielding", label: "Fielding", type: "boolean", category: "Throwing/Defense" },
+  { key: "playingCatch", label: "Playing Catch", type: "boolean", category: "Throwing/Defense" },
 ];
 
 export function metricDef(key: string): MetricDef | undefined {
